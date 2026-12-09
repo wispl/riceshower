@@ -1,0 +1,3 @@
+# RiceShower
+
+Data Science project.
