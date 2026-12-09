@@ -8,7 +8,7 @@ import sqlite3
 # just network latency, which is already handled by running multiple jobs.
 
 
-def get_connection(db_path: str = "horses.db") -> sqlite3.Connection:
+def get_connection(db_path: str = "data/horses.db") -> sqlite3.Connection:
     conn = sqlite3.connect(db_path, timeout=30.0)
     conn.execute("PRAGMA journal_mode=WAL;")
     conn.execute("PRAGMA synchronous=NORMAL;")
