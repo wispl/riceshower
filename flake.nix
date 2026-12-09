@@ -92,6 +92,7 @@
         packages = with pkgs; [
           (python313.withPackages (
             python-pkgs: with python-pkgs; [
+              pip
               pandas
               numpy
               matplotlib
