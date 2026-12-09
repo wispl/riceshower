@@ -7,6 +7,7 @@ from statistics import mean
 
 from db import get_connection
 
+
 def import_jbis_csvs(
     conn: sqlite3.Connection,
     csv_pattern: str = "data/siresByYear*.csv",
@@ -35,9 +36,7 @@ def import_jbis_csvs(
 
     avg_aei = {name: round(mean(vals), 4) for name, vals in aei.items()}
 
-    rows = conn.execute(
-        "SELECT horse_id, horse_name, sire_name FROM horses"
-    ).fetchall()
+    rows = conn.execute("SELECT horse_id, horse_name, sire_name FROM horses").fetchall()
 
     updates: list[tuple[float | None, float | None, str]] = []
     for horse_id, horse_name, sire_name in rows:
@@ -56,8 +55,11 @@ def import_jbis_csvs(
         updates,
     )
     conn.commit()
-    print(f"Loaded {len(avg_aei):,} unique stallions | Updated {len(updates):,} horse rows.")
-    
+    print(
+        f"Loaded {len(avg_aei):,} unique stallions | Updated {len(updates):,} horse rows."
+    )
+
+
 if __name__ == "__main__":
     conn = get_connection()
 try:

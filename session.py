@@ -16,7 +16,7 @@ HEADERS = {
     "Accept-Language": "en-US,en;q=0.9,ja;q=0.8",
 }
 
-CONCURRENCY = 6               # number of coroutines running at any time
+CONCURRENCY = 6  # number of coroutines running at any time
 LIMITER = AsyncLimiter(4, 1)  # ratelimit to 1 requests/sec
 
 # Lazily instantiate this because we need to be in coroutine to create one.

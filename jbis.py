@@ -11,6 +11,7 @@ from session import CONCURRENCY, close_session, fetch
 
 sys.stdout.reconfigure(line_buffering=True)
 
+
 async def parse(
     semaphore: asyncio.Semaphore,
     horse_id: str,
@@ -32,7 +33,9 @@ async def parse(
         def parse_jbisid(search_html: str, target_raw: str) -> str | None:
             soup = BeautifulSoup(search_html, "lxml", parse_only=JBIS_SEARCH_STRAINER)
             target_name = normalize_name(target_raw)
-            for link in soup.find_all("a", class_="txt-link", href=re.compile(r"^/horse/\d+/$")):
+            for link in soup.find_all(
+                "a", class_="txt-link", href=re.compile(r"^/horse/\d+/$")
+            ):
                 if normalize_name(link.get_text(strip=True)) == target_name:
                     m = re.search(r"/horse/(\d+)/", link["href"])
                     if m:

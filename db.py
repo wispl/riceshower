@@ -13,8 +13,7 @@ def get_connection(db_path: str = "data/horses.db") -> sqlite3.Connection:
     conn.execute("PRAGMA journal_mode=WAL;")
     conn.execute("PRAGMA synchronous=NORMAL;")
     conn.execute("PRAGMA busy_timeout=10000;")
-    conn.execute(
-        """
+    conn.execute("""
         CREATE TABLE IF NOT EXISTS horses (
             horse_id TEXT PRIMARY KEY,
             horse_name TEXT,
@@ -30,8 +29,7 @@ def get_connection(db_path: str = "data/horses.db") -> sqlite3.Connection:
             aei REAL,
             parent_aei REAL
         )
-        """
-    )
+        """)
     conn.execute("CREATE INDEX IF NOT EXISTS idx_jbisid ON horses(jbisid);")
     conn.commit()
     return conn

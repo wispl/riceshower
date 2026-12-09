@@ -67,6 +67,7 @@ async def parse(
     RESULT_STRAINER = SoupStrainer(["th", "td", "tr"])
 
     async with semaphore:
+
         def parse_profile(html: str) -> dict:
             soup = BeautifulSoup(html, "lxml", parse_only=PROFILE_STRAINER)
 
@@ -83,7 +84,9 @@ async def parse(
             sire_td = soup.find("td", class_="Sire")
             sire_el = sire_td.find("a") if sire_td else None
             sire_name = sire_el.get_text(strip=True) if sire_el else None
-            sire_match = re.search(r"/horse/(\w+)/", sire_el["href"]) if sire_el else None
+            sire_match = (
+                re.search(r"/horse/(\w+)/", sire_el["href"]) if sire_el else None
+            )
             sire_id = sire_match.group(1) if sire_match else None
 
             return {
@@ -98,8 +101,14 @@ async def parse(
             races_soup = BeautifulSoup(html, "lxml", parse_only=RESULT_STRAINER)
 
             record_th = races_soup.find("th", string="Race Record")
-            td_text = record_th.find_next_sibling("td").get_text(strip=True) if record_th else ""
-            m = re.search(r"(\d+)\s+wins?\s*/\s*(\d+)\s+starts?", td_text, re.IGNORECASE)
+            td_text = (
+                record_th.find_next_sibling("td").get_text(strip=True)
+                if record_th
+                else ""
+            )
+            m = re.search(
+                r"(\d+)\s+wins?\s*/\s*(\d+)\s+starts?", td_text, re.IGNORECASE
+            )
             if not m:
                 print(f"Unmatched td_text for {horse_id}: {td_text!r}")
                 wins, starts = 0, 1
