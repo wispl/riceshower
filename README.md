@@ -4,11 +4,16 @@ Data Science project. This takes data from [https://www.jbis.jp/](jbis) and [htt
 
 ## Running
 
+### Data Collection 
+
+The data collection has already been done and is current stored under `data/`. Ideally, you should use the data as is, since it is possible to get ratelimited from either sites if you are unlucky (you may tweak the ratelimiter parameters in `session.py` if that happens).
+
 1. Run `python netkeiba.py` to retrieve data from netkeiba, which gets created
-   as a sqlite database
+   as a sqlite database, note that this will take about 3-4 hours. 
 2. Run `python jbis.py` to retrieve AEI data from jbis which is inserted into
-   the database. It is possible that jbis will ratelimit you, so another script
-   is provided to process the bulk csv files obtained from jbis
+   the database. It is possible that jbis will ratelimit you, instead, jbis
+   provides a bulk csv export option which was used and can be seen under
+   `data/*.csv`, run `jbis-csv.py` to read them into the database
 
 ## Architecture
 

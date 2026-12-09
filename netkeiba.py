@@ -7,19 +7,25 @@ from collections import Counter
 from bs4 import BeautifulSoup, SoupStrainer
 
 from db import fetch_scraped_ids, get_connection, insert_batch
-from http_client import CONCURRENCY, close_session, fetch
+from session import CONCURRENCY, close_session, fetch
 
 
-async def fetch_horseids(
-    search_url: str = BASE_SEARCH_URL,
-    ids_file: str = "horseids.txt",
-) -> list[str]:
+async def fetch_horseids(ids_file: str = "data/horseids.txt") -> list[str]:
+    BASE_SEARCH_URL = (
+        "https://en.netkeiba.com/db/horse/horse_list.html"
+        "?word=&sire=&mare=&bms=&trainer=&owner=&breeder="
+        "&sex%5B0%5D=1&under_age=none&over_age=none"
+        "&grade%5B0%5D=4&grade%5B1%5D=3&grade%5B2%5D=2"
+        "&prize_min=&prize_max=&shozoku%5B1%5D=1&shozoku%5B2%5D=2"
+        "&sort=prize&submit=&page=1"
+    )
+
     seen: set[str] = set()
     ordered_ids: list[str] = []
     page = 1
 
     while True:
-        page_url = re.sub(r"&page=\d+", f"&page={page}", search_url)
+        page_url = re.sub(r"&page=\d+", f"&page={page}", BASE_SEARCH_URL)
         html = await fetch(page_url)
         if not html:
             break
@@ -139,25 +145,16 @@ async def parse(
 
 
 async def main(
-    ids_file: str = "horseids.txt",
-    db_path: str = "horses.db",
+    ids_file: str = "data/horseids.txt",
+    db_path: str = "data/horses.db",
 ) -> None:
-    BASE_SEARCH_URL = (
-        "https://en.netkeiba.com/db/horse/horse_list.html"
-        "?word=&sire=&mare=&bms=&trainer=&owner=&breeder="
-        "&sex%5B0%5D=1&under_age=none&over_age=none"
-        "&grade%5B0%5D=4&grade%5B1%5D=3&grade%5B2%5D=2"
-        "&prize_min=&prize_max=&shozoku%5B1%5D=1&shozoku%5B2%5D=2"
-        "&sort=prize&submit=&page=1"
-    )
-
     conn = get_connection(db_path=db_path)
     try:
         if os.path.exists(ids_file):
             with open(ids_file, encoding="utf-8") as f:
                 horse_ids = [line.strip() for line in f if line.strip()]
         else:
-            horse_ids = await fetch_horseids(BASE_SEARCH_URL, ids_file)
+            horse_ids = await fetch_horseids(ids_file)
 
         done_ids = fetch_scraped_ids(conn)
         remaining = [hid for hid in horse_ids if hid not in done_ids]

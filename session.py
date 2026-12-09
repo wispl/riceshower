@@ -16,8 +16,8 @@ HEADERS = {
     "Accept-Language": "en-US,en;q=0.9,ja;q=0.8",
 }
 
-CONCURRENCY = 4               # number of coroutines running at any time
-LIMITER = AsyncLimiter(1, 1)  # ratelimit to 1 requests/sec
+CONCURRENCY = 6               # number of coroutines running at any time
+LIMITER = AsyncLimiter(4, 1)  # ratelimit to 1 requests/sec
 
 # Lazily instantiate this because we need to be in coroutine to create one.
 _SESSION_HOLDER: list[aiohttp.ClientSession] = []
@@ -25,9 +25,9 @@ _SESSION_HOLDER: list[aiohttp.ClientSession] = []
 
 def _create_session() -> aiohttp.ClientSession:
     ssl_ctx = ssl.create_default_context()
-    ssl_ctx.check_hostname = False
     # JBIS doesn't work without this, this is not good but oh well...
-    ssl_ctx.verify_mode = ssl.CERT_NONE
+    # ssl_ctx.check_hostname = False
+    # ssl_ctx.verify_mode = ssl.CERT_NONE
 
     connector = aiohttp.TCPConnector(limit=CONCURRENCY, ssl=ssl_ctx)
     timeout = aiohttp.ClientTimeout(sock_connect=5, sock_read=15)
@@ -58,7 +58,7 @@ async def fetch(
                 async with session.get(url, params=params) as res:
                     if res.status == 404:
                         return None
-                    if res.status_code == 403:
+                    if res.status == 403:
                         cooldown = 60.0 * (attempt + 1)
                         print(f"[403 WAF] Cooling down for {cooldown:.0f}s...")
                         await asyncio.sleep(cooldown)
