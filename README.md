@@ -22,4 +22,4 @@ A sqlite database is employed for scraping to avoid file lock contention issues 
 
 ## FinalAnalysis notebook
 
-The output (all relevant tables, graphs, and print statements) of the entire notebook is already in the FinalAnalysis notebook. Download horses.db and FinalAnalysis.ipnyb if you would like to run the code yourself. Ignore the large block of warnings after the multilayer perceptron regression code. 
+The output (all relevant tables, graphs, and print statements) of the entire notebook is already in the FinalAnalysis notebook. Download horses.db and FinalAnalysis.ipnyb if you would like to run the code yourself. Ignore the large block of warnings after the multilayer perceptron regression code (this is an issue I addressed in the report).
