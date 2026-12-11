@@ -19,3 +19,7 @@ The data collection has already been done and is current stored under `data/`. I
 ## Architecture
 
 A sqlite database is employed for scraping to avoid file lock contention issues which slows down performance. This helps eliminate the main bottleneck when using asyncio + aiohttp for webscraping, which is writing the data back to the file. Using asyncio allows the program to quickly the parse the 35,000+ observations (as of writing this readme).
+
+## FinalAnalysis notebook
+
+The output (all relevant tables, graphs, and print statements) of the entire notebook is already in the FinalAnalysis notebook. Download horses.db and FinalAnalysis.ipnyb if you would like to run the code yourself.
