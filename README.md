@@ -55,3 +55,13 @@ Flake.nix is for nix users, otherwise you may use requirements.txt and venv.
 ## FinalAnalysis notebook
 
 The output (all relevant tables, graphs, and print statements) of the entire notebook is already in the FinalAnalysis notebook. Download horses.db and FinalAnalysis.ipnyb if you would like to run the code yourself. Change path if sqlite connect command cannot find horses.db. Ignore the large block of warnings after the multilayer perceptron regression code (this is an issue I addressed in the report).
+
+## References and Credits
+
+- https://www.jbis.jp/: dataset
+- https://en.netkeiba.com/: dataset
+
+## Contributions
+
+- sp2615: EDA, model analysis, and data cleaning
+- wispl: scraper and data collection
