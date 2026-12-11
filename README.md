@@ -4,10 +4,12 @@ Data Science project. This takes data from [https://www.jbis.jp/](jbis) and [htt
 
 ## Installing
 
-Dependencies are listed in requirements, you may use 
+Dependencies are listed in requirements, you may use the following line to install them
 ```python
 python -m pip install -r requirements.txt
+# then activate the venv, instructions depend on your platform
 ```
+This will download aiolimiter, aiohttp, bs4, and black (formatter).
 
 ## Running
 
@@ -26,6 +28,18 @@ The data collection has already been done and is current stored under `data/`. I
 ## Architecture
 
 A sqlite database is employed for scraping to avoid file lock contention issues which slows down performance. This helps eliminate the main bottleneck when using asyncio + aiohttp for webscraping, which is writing the data back to the file. Using asyncio allows the program to quickly the parse the 35,000+ observations (as of writing this readme).
+
+```mermaid
+flowchart LR
+    A[netkeiba] -->|parsed| B["netkeiba.py"] 
+    C[JBIS] -->|parsed| D["jbis.py"]
+    C[JBIS] -->|csv export| G["jbis-csv.py"]
+    B --> F[("horses.db")]
+    D --> F
+    G --> F
+    F --> H["FinalAnalysis.ipynb"]
+```
+
 
 ## FinalAnalysis notebook
 
