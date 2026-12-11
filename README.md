@@ -63,5 +63,5 @@ The output (all relevant tables, graphs, and print statements) of the entire not
 
 ## Contributions
 
-- sp2615: EDA, model analysis, and data cleaning
-- wispl: scraper and data collection
+- sp2615 (Sarah Peak): EDA, model analysis, and data cleaning (contained in FinalAnalysis.ipynb)
+- wispl (Ivan Zhang iz80): scraper and data collection
