@@ -40,6 +40,17 @@ flowchart LR
     F --> H["FinalAnalysis.ipynb"]
 ```
 
+A explanation of each file is given below
+
+- `scripts/initdb.py`: convert csv to sqlite db (do not use this)
+- `src/netkeiba.py`: scrapes netkeiba and writes to `data/horses.db`
+- `src/jbis.py`: scrapes jbis and writes to `data/horses.db`
+- `src/jbis-csv`: reads from the csv files in `data` and then writes to `data/horses.db`
+- `src/db.py`: used by the other files to create the database and add and update it
+- `src/session.py`: used by the other files to make throttled requests
+- `FinalAnalysis.ipynb`: uses `data/horses.db` to run the models
+
+Flake.nix is for nix users, otherwise you may use requirements.txt and venv.
 
 ## FinalAnalysis notebook
 
