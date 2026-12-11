@@ -2,6 +2,13 @@
 
 Data Science project. This takes data from [https://www.jbis.jp/](jbis) and [https://en.netkeiba.com/](netkeiba) to create a model capable of predicting an AEI-like score given parameters like win rate, generation, and G1, G2, G3 wins, and parent AEI of a horse.
 
+## Installing
+
+Dependencies are listed in requirements, you may use 
+```python
+python -m pip install -r requirements.txt
+```
+
 ## Running
 
 ### Data Collection 
